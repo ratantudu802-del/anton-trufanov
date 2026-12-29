@@ -1,0 +1,99 @@
+:root{--ink:#f4f4ee;--accent:#fff;--on-dark:#fff;--mat:#131413;--p:clamp(17px,2.35vw,66px)}
+
+.atlas{height:100svh;min-height:360px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;user-select:none;-webkit-user-select:none}
+.aNav,.aNav nav,.dock,.aZoom{display:flex;align-items:center}
+.aNav,.dock{background:var(--paper);justify-content:space-between;padding:0 var(--p)}
+.aNav{height:var(--bar)}
+.aNav nav{gap:2.6vw}
+#field{position:relative;isolation:isolate;overflow:hidden;cursor:grab;min-height:0;outline-offset:-3px;color:#fff;background:var(--paper);--accent:#fff}
+
+.aCloud{position:absolute;inset:0;background-image:radial-gradient(#c7c8ab34 .75px,transparent 1px)}
+.pin{position:absolute;display:block;left:0;top:0;will-change:transform;animation:opacityIn .55s both;transition:opacity .33s}
+.glass{display:block;inset:0;position:absolute;border-radius:18px;overflow:hidden;transition:transform .38s var(--speed),box-shadow .38s;background:#191a19;box-shadow:0 6px 24px #0002}
+.glass img{width:100%;height:100%;object-fit:cover}
+.aLegend{display:flex;align-items:center;gap:.65em;font-size:clamp(13px,1.04vw,22px);position:absolute;top:calc(100% + 7px);left:0;width:100%;line-height:1;white-space:nowrap}
+.aLegend small{font:400 .88em/1 var(--mono);opacity:.62}
+.aLegend .ic{margin-left:auto;width:1em;height:1em;opacity:.45}
+.aLetter{display:grid;grid-template-columns:100%;grid-template-rows:100%;place-items:center;cursor:grab;color:var(--accent);z-index:3}
+.aLetter .anim{width:100%;height:100%;transform:rotate(var(--turn));transition:transform .42s var(--speed)}
+.aLetter{mix-blend-mode:screen}
+.aLetter:hover .anim{transform:rotate(-5deg) scale(1.10)}
+.pin:focus-visible,.pin:hover{z-index:4}
+@media(hover:hover){
+ .aCloud:not(.holding .aCloud) .pin:hover .glass{transform:translateY(-6%) scale(1.055);box-shadow:0 15px 55px #0007}
+ .pin:hover .aLegend{color:var(--accent)}
+ .pin:hover .ic{opacity:1}
+}
+@keyframes opacityIn{from{opacity:0}to{opacity:1}}
+.dock{min-height:clamp(74px,11vh,135px);display:grid;grid-template-columns:1fr auto 1fr}
+.aZoom{gap:7px}
+.aZoom button[data-default]{font-family:var(--mono);font-size:.91em;min-width:4em}
+.aZoom button[data-center]{margin-left:4px}
+.hint{font-size:.95em;color:var(--dim)}
+.map{position:relative;border:1px solid var(--line);height:clamp(53px,8.4svh,100px);aspect-ratio:1.7;justify-self:end;overflow:hidden;cursor:crosshair}
+.map i{position:absolute;background:var(--dim);height:5%;width:4.5%;translate:-50% -50%;pointer-events:none}
+.map i.shape{background:var(--accent);border-radius:100%}
+.map b{position:absolute;border:1px solid var(--accent);background:#ffffff19;pointer-events:none}
+
+.anim{object-fit:contain;filter:invert(1);mix-blend-mode:screen;pointer-events:none}
+.aLegend>span{white-space:nowrap;min-width:0;overflow:visible;display:block;margin:-4px -1px;padding:3px 1px;line-height:1.22}
+.aLegend .ic{flex-shrink:0}
+.pin:hover .aLegend .ic{opacity:1}
+.pin:focus-visible,.pin:hover{z-index:6}
+.aLetter:active{cursor:grabbing}
+.aLetter:focus-visible{outline:1px dashed #eee;outline-offset:-9px}
+@media(max-width:760px){
+ .aNav nav{gap:clamp(12px,4.7vw,26px);font-size:14px}
+ .dock{grid-template-columns:1fr auto;gap:10px}.hint{display:none}
+ .aZoom .round{width:36px}.aZoom{gap:3px}.map{height:46px}
+ .aLegend .ic{display:none}.aLegend{font-size:13px;gap:.42em}.aLegend small{font-size:11px}
+ .glass{border-radius:15px}
+}
+@media(max-width:430px){.aNav .mail{display:none}.aNav nav{gap:24px}}
+@media(max-width:365px){.aNav nav{gap:14px;font-size:13px}.aNav .all sup{display:none}.aZoom .round{width:33px}.aZoom button[data-default]{min-width:3.4em}}
+@media(max-height:520px){.dock{min-height:56px}.map{height:42px}}
+
+.aLegend{container-type:inline-size}
+.aLegend .shuffle{display:inline-block;transform-origin:left center}
+.aLegend .word,.subhead .word,.aNav .word{white-space:nowrap}
+.aLegend small{flex-shrink:0}
+
+.aLegend{font-size:clamp(10px,min(1.13vw,calc(var(--card-width)*.079)),22px)}
+@media(max-width:1080px){.aLegend{font-size:clamp(10px,calc(var(--card-width)*.086),14px)}}
+
+@container(max-width:187px){.aLegend.long .ic{display:none}}
+@container(max-width:132px){.aLegend.long small,.aLegend .ic{display:none}}
+@container(max-width:99px){.aLegend small{display:none}.aLegend.long .shuffle{transform:scaleX(.86)}}
+@container(max-width:79px){.aLegend.long .shuffle{transform:scaleX(.76)}}
+@media(max-width:460px){.aLegend .shuffle{letter-spacing:-.03em}}
+
+/* The 24 unmodified frames of the Readymag GIF share one texture, 100 ms per frame. */
+.aLetter .glyph{display:block;background-image:url('art/trufanov.webp');background-size:500% 500%;background-repeat:no-repeat;animation:trufanov 2400ms steps(1,end) var(--phase) infinite!important;mix-blend-mode:normal}
+.aLetter[aria-pressed=true] .glyph{animation-play-state:paused!important}
+@keyframes trufanov{
+0%{background-position:0% 0%}
+4.166667%{background-position:25% 0%}
+8.333333%{background-position:50% 0%}
+12.5%{background-position:75% 0%}
+16.666667%{background-position:100% 0%}
+20.833333%{background-position:0% 25%}
+25%{background-position:25% 25%}
+29.166667%{background-position:50% 25%}
+33.333333%{background-position:75% 25%}
+37.5%{background-position:100% 25%}
+41.666667%{background-position:0% 50%}
+45.833333%{background-position:25% 50%}
+50%{background-position:50% 50%}
+54.166667%{background-position:75% 50%}
+58.333333%{background-position:100% 50%}
+62.5%{background-position:0% 75%}
+66.666667%{background-position:25% 75%}
+70.833333%{background-position:50% 75%}
+75%{background-position:75% 75%}
+79.166667%{background-position:100% 75%}
+83.333333%{background-position:0% 100%}
+87.5%{background-position:25% 100%}
+91.666667%{background-position:50% 100%}
+95.833333%{background-position:75% 100%}
+100%{background-position:0 0}}
+
