@@ -1,0 +1,28 @@
+name: Import Atlas media
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import.yml'
+      - 'atlas-media-*.zip'
+permissions:
+  contents: write
+jobs:
+  transfer:
+    if: github.repository == 'ratantudu802-del/anton-trufanov' && github.actor == github.repository_owner && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Copy and verify portfolio files
+        run: |
+          set -eu
+          python3 atlas_transfer.py
+          git add -- art thumb
+          git rm -- atlas_transfer.py atlas.sha256
+          git rm --ignore-unmatch -- 'atlas-media-*.zip'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --quiet -m 'Add verified project images, covers and motion files'
+          git push origin HEAD:main
