@@ -8,20 +8,16 @@
 #field{position:relative;isolation:isolate;overflow:hidden;cursor:grab;min-height:0;outline-offset:-3px;color:#fff;background:var(--paper);--accent:#fff}
 
 .aCloud{position:absolute;inset:0;background-image:radial-gradient(#c7c8ab34 .75px,transparent 1px)}
-.pin{position:absolute;display:block;left:0;top:0;will-change:transform;animation:opacityIn .55s both;transition:opacity .33s}
+.pin{position:absolute;display:block;left:0;top:0;will-change:transform;transition:opacity .36s}
 .glass{display:block;inset:0;position:absolute;border-radius:18px;overflow:hidden;transition:transform .38s var(--speed),box-shadow .38s;background:#191a19;box-shadow:0 6px 24px #0002}
 .glass img{width:100%;height:100%;object-fit:cover}
-.aLegend{display:flex;align-items:center;gap:.65em;font-size:clamp(13px,1.04vw,22px);position:absolute;top:calc(100% + 7px);left:0;width:100%;line-height:1;white-space:nowrap}
-.aLegend small{font:400 .88em/1 var(--mono);opacity:.62}
-.aLegend .ic{margin-left:auto;width:1em;height:1em;opacity:.45}
 .aLetter{display:grid;grid-template-columns:100%;grid-template-rows:100%;place-items:center;cursor:grab;color:var(--accent);z-index:3}
-.aLetter .anim{width:100%;height:100%;transform:rotate(var(--turn));transition:transform .42s var(--speed)}
+
 .aLetter{mix-blend-mode:screen}
-.aLetter:hover .anim{transform:rotate(-5deg) scale(1.10)}
+
 .pin:focus-visible,.pin:hover{z-index:4}
 @media(hover:hover){
- .aCloud:not(.holding .aCloud) .pin:hover .glass{transform:translateY(-6%) scale(1.055);box-shadow:0 15px 55px #0007}
- .pin:hover .aLegend{color:var(--accent)}
+ .aCloud:not(.holding .aCloud) .pin:hover .glass{box-shadow:0 15px 55px #0007}
  .pin:hover .ic{opacity:1}
 }
 @keyframes opacityIn{from{opacity:0}to{opacity:1}}
@@ -36,9 +32,6 @@
 .map b{position:absolute;border:1px solid var(--accent);background:#ffffff19;pointer-events:none}
 
 .anim{object-fit:contain;filter:invert(1);mix-blend-mode:screen;pointer-events:none}
-.aLegend>span{white-space:nowrap;min-width:0;overflow:visible;display:block;margin:-4px -1px;padding:3px 1px;line-height:1.22}
-.aLegend .ic{flex-shrink:0}
-.pin:hover .aLegend .ic{opacity:1}
 .pin:focus-visible,.pin:hover{z-index:6}
 .aLetter:active{cursor:grabbing}
 .aLetter:focus-visible{outline:1px dashed #eee;outline-offset:-9px}
@@ -53,19 +46,8 @@
 @media(max-width:365px){.aNav nav{gap:14px;font-size:13px}.aNav .all sup{display:none}.aZoom .round{width:33px}.aZoom button[data-default]{min-width:3.4em}}
 @media(max-height:520px){.dock{min-height:56px}.map{height:42px}}
 
-.aLegend{container-type:inline-size}
-.aLegend .shuffle{display:inline-block;transform-origin:left center}
-.aLegend .word,.subhead .word,.aNav .word{white-space:nowrap}
-.aLegend small{flex-shrink:0}
 
-.aLegend{font-size:clamp(10px,min(1.13vw,calc(var(--card-width)*.079)),22px)}
-@media(max-width:1080px){.aLegend{font-size:clamp(10px,calc(var(--card-width)*.086),14px)}}
 
-@container(max-width:187px){.aLegend.long .ic{display:none}}
-@container(max-width:132px){.aLegend.long small,.aLegend .ic{display:none}}
-@container(max-width:99px){.aLegend small{display:none}.aLegend.long .shuffle{transform:scaleX(.86)}}
-@container(max-width:79px){.aLegend.long .shuffle{transform:scaleX(.76)}}
-@media(max-width:460px){.aLegend .shuffle{letter-spacing:-.03em}}
 
 /* The 24 unmodified frames of the Readymag GIF share one texture, 100 ms per frame. */
 .aLetter .glyph{display:block;background-image:url('art/trufanov.webp');background-size:500% 500%;background-repeat:no-repeat;animation:trufanov 2400ms steps(1,end) var(--phase) infinite!important;mix-blend-mode:normal}
@@ -96,4 +78,54 @@
 91.666667%{background-position:50% 100%}
 95.833333%{background-position:75% 100%}
 100%{background-position:0 0}}
+
+
+/* Atlas 04 — the image and its label travel together. */
+.atlas{height:100dvh}
+:root{--bar:clamp(85px,min(8.4vw,13svh),144px)}
+.aCloud{background-image:radial-gradient(#dcded521 .78px,transparent 1.05px)}
+.aNav,.subhead{padding-block:0}
+.aNav nav,.subhead nav{font-size:clamp(16px,1.3vw,25px);gap:clamp(18px,2.8vw,58px)}
+.glass{border-radius:clamp(13px,calc(var(--card-width)*.078),40px)}
+.glass img{transition:transform .62s var(--speed)}
+@media(hover:hover) and (pointer:fine){
+ .aCloud:not(.gather):has(a.pin:hover) a.pin:not(:hover){opacity:.61}
+ #field.holding a.pin{opacity:1}
+ #field:not(.holding) a.pin:is(:hover,:focus-visible) .glass img{transform:scale(1.055)}
+ .aCloud:has(a.pin:hover) .aLetter:not(:hover){opacity:.7}
+}
+.hint>span:last-child{display:none}
+.dock{min-height:clamp(79px,11.1svh,142px)}
+.aZoom button[data-default]{font-variant-numeric:tabular-nums}
+.map{border-radius:6px;height:clamp(56px,8.5svh,106px);aspect-ratio:1.45}
+.map i{border-radius:1px;opacity:.82}
+@media(max-aspect-ratio:10/11){
+ .hint>span:first-child{display:none}.hint>span:last-child{display:inline}
+}
+@media(max-width:760px){
+ .aNav nav,.subhead nav{font-size:14px;gap:clamp(12px,4vw,25px)}
+ .aNav .mail,.subhead .mail{display:inline-flex}
+ .aNav,.subhead{height:77px}
+ .aZoom .round{width:38px}
+ .aZoom button[data-default]{min-width:3.5em}
+ .dock{min-height:86px;gap:0 9px;grid-template-columns:auto 1fr auto;grid-template-rows:1fr}
+ .map{height:51px}
+}
+@media(max-width:630px){
+ .dock{min-height:96px;grid-template-columns:1fr auto;grid-template-rows:47px auto;align-content:center;gap:2px 12px;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ .hint{display:block;font-size:13px;grid-area:2/1;margin-left:2px}.map{grid-area:1/2/3/3;height:60px}.map i{height:5.5%;width:4.5%}
+ .aZoom{gap:6px}.aZoom .round{width:39px}
+ .aNav nav,.subhead nav{gap:clamp(13px,4.3vw,22px)}
+ .aNav .mail,.subhead .mail{width:34px;height:36px;margin-left:-3px;position:relative}
+ :is(.aNav,.subhead) .mail .shuffle,:is(.aNav,.subhead) .mail .ic.ne{display:none}
+ :is(.aNav,.subhead) .mail .ic.envelope{display:block;width:22px;height:22px;stroke-width:1.45}
+ .aNav .all,.subhead .all{gap:2px}.signature{font-size:clamp(14px,4vw,19px)}
+ .subhead nav{gap:clamp(10px,3vw,18px)}
+}
+@media(max-width:375px){
+ :root{--p:13px}.aNav nav,.subhead nav{font-size:13px;gap:12px}.subhead .all sup,.aNav .all sup{display:none}
+ .hint{font-size:12px}.map{height:53px}.aZoom .round{width:36px}.aZoom button[data-default]{min-width:3.3em}
+}
+@media(max-width:344px){.aNav nav,.subhead nav{gap:8px}.signature{font-size:13px}.subhead .back .ic{display:none}}
+@media(prefers-reduced-motion:reduce){.aLetter .glyph{animation:none!important}.aLetter:hover .anim{transform:rotate(var(--turn))}}
 
